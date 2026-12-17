@@ -1,0 +1,26 @@
+/* Menu, countdown and results share the live GL scene. */
+body:is([data-scene="menu"],[data-scene="finish"]) :is(header,footer,#shade,#note,#clock,#touch:not([hidden])){display:none!important}
+body:not([data-scene="menu"]) #home,body[data-mode="free"] :is(#guidance,#clock,#raceHelp){display:none}
+#home,#results,#countdown{position:fixed;inset:0}
+.choices,.statistics,.eyebrow,#volumeBox,.panelNav{display:flex;align-items:center}
+#countdown{pointer-events:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:22vh;text-shadow:0 5px 20px #101521aa}
+#counter{font:italic 1000 clamp(90px,17vh,190px)/.95 Arial;letter-spacing:-.05em;color:var(--gold)}
+#countHint{padding:7px 16px;border-radius:20px;font:600 14px "Microsoft YaHei UI";letter-spacing:1px;background:#0c192ad9;margin-top:8px}
+#countdown.go b{color:#b4ffda}#countdown.go small{display:none}
+#results{display:grid;place-items:center;background:linear-gradient(105deg,#06111dbc,#071a2694);backdrop-filter:blur(6px);overflow:auto;touch-action:pan-y;padding:16px}
+#results article{width:min(490px,100%);background:linear-gradient(130deg,#152c3d,#0b1625);box-shadow:0 20px 96px #02091566;border-radius:24px;border:1px solid #ffffff25;padding:34px}
+.eyebrow{font-weight:600;letter-spacing:1.2px;color:#b3c7d8;gap:10px}.eyebrow i{height:16px;width:38px;transform:skew(-16deg);background:repeating-conic-gradient(white 0 25%,transparent 0 50%) 0/12px 12px}
+#results h1{margin:24px 0 0;font-size:24px}#score{display:block;font:italic 900 clamp(46px,10vw,79px)/1.15 Arial;letter-spacing:-.04em;color:var(--gold)}
+.statistics{margin:23px 0 0;border-block:1px solid #ffffff24;justify-content:space-between;padding:17px 0;color:#afbfcb;font-size:12px}.statistics b{display:block;margin-top:6px;color:white;font:700 17px Arial}
+#compared{font-size:13px;margin:14px 0 21px}.choices,.panelNav{gap:10px}.choices button,.panelNav button{flex:1;font-weight:bold}
+#volumeBox{gap:12px;margin-top:14px;font-size:13px}#volumeBox input{width:100%;flex:1;accent-color:var(--gold)}#volumeBox output{min-width:42px;text-align:right}
+#leave{width:100%;margin-top:9px;height:37px;background:#ffffff0a}
+body[data-scene="menu"] :is(#restart,#split,#leave,#raceHelp,#options,.stable,#limits){display:none}
+#panel{max-height:92dvh}#loading{z-index:10}
+@media(max-height:580px) and (orientation:landscape){
+ #counter{font-size:19vh}#countHint{font-size:11px;margin-top:3px;padding:5px 11px}
+ #results article{padding:16px 24px}#score{font-size:46px}#results h1{margin-top:7px;font-size:20px}.statistics{margin-top:7px;padding:9px 0}#compared{margin:7px 0}
+}
+@media(max-aspect-ratio: 1/1){
+ #results article{padding:23px}#score{font-size:clamp(44px,14vw,73px)}.statistics b{font-size:14px}.choices button{font-size:13px}
+}

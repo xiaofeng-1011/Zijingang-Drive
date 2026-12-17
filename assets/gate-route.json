@@ -1,0 +1,139 @@
+{
+  "source": {
+    "project": "Zijingang Atlas contributors",
+    "revision": "d4ad79bad03850b61a7c7a76992834b4cb3534cf",
+    "repository": "https://github.com/huahuo359/zijingang-atlas",
+    "modelLicense": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "map": "© OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+    "database": "ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+    "changes": "Projected, segmented, inferred two gate approaches, derived graph and loops. For virtual driving only."
+  },
+  "coordinates": {
+    "units": "m",
+    "projection": "WGS84 AEQD",
+    "originLonLat": [
+      120.08,
+      30.304
+    ],
+    "points": [
+      "east",
+      "north"
+    ],
+    "threeJS": [
+      "east",
+      "up",
+      "-north"
+    ],
+    "modelRoadHeightsM": {
+      "road": 0.115,
+      "road_bridge": 0.181,
+      "approach": 0.179,
+      "path": 0.085
+    }
+  },
+  "gateTest": {
+    "name": "南门双幅桥开放测试段",
+    "roadIds": [
+      633,
+      636,
+      394,
+      635,
+      634
+    ],
+    "closed": false,
+    "xyz": [
+      [
+        -323.06,
+        0.181,
+        834.6
+      ],
+      [
+        -323.06,
+        0.181,
+        761.4
+      ],
+      [
+        -323.06,
+        0.179,
+        716.0
+      ],
+      [
+        -324.521,
+        0.179,
+        702.244
+      ],
+      [
+        -325.384,
+        0.115,
+        629.721
+      ],
+      [
+        -322.046,
+        0.115,
+        619.19
+      ],
+      [
+        -315.456,
+        0.115,
+        613.06
+      ],
+      [
+        -308.453,
+        0.115,
+        609.801
+      ],
+      [
+        -295.967,
+        0.115,
+        607.307
+      ],
+      [
+        -286.424,
+        0.115,
+        607.318
+      ],
+      [
+        -272.764,
+        0.115,
+        609.935
+      ],
+      [
+        -265.252,
+        0.115,
+        614.968
+      ],
+      [
+        -260.577,
+        0.115,
+        620.954
+      ],
+      [
+        -258.585,
+        0.115,
+        629.047
+      ],
+      [
+        -257.192,
+        0.115,
+        703.299
+      ],
+      [
+        -256.94,
+        0.179,
+        716.0
+      ],
+      [
+        -256.94,
+        0.179,
+        761.4
+      ],
+      [
+        -256.94,
+        0.181,
+        834.6
+      ]
+    ],
+    "lengthM": 499.457,
+    "surfaceSamples": 509
+  }
+}

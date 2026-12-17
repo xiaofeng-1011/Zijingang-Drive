@@ -1,0 +1,111 @@
+/* The hero and its controls stay inside the original home scene. */
+body #home{
+ --side:max(4.5vw,env(safe-area-inset-left),env(safe-area-inset-right));
+ --azure:#acf2ff;
+ --body:MiSans,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+ --row:clamp(54px,min(5vw,8.9dvh),100px);
+ --top:max(5.55dvh,env(safe-area-inset-top));
+ --base:max(6.33dvh,env(safe-area-inset-bottom));
+ background:linear-gradient(90deg,#080e1de6,#0a122252 37%,transparent 69%),
+ linear-gradient(180deg,#08132070,transparent 35%,transparent 65%,#030e1bdd);
+ font-family:var(--body)
+}
+#home .mast,#home .utility,#home .wordmark,#home .showcar,#home .homeActions{position:absolute;left:var(--side);margin:0}
+#home .mast,#home .utility{display:flex;align-items:center;top:var(--top);height:clamp(42px,3vw,62px)}
+#home .mast{gap:1.35vw;font:500 clamp(12px,1.06vw,23px) Bahnschrift,Arial;letter-spacing:.36vw;text-shadow:0 1px 5px #081522}
+#home .mast svg{width:clamp(54px,5.5vw,116px);height:auto;fill:var(--azure);stroke:none}
+#home .utility{left:auto;right:calc(var(--side) - 12px);gap:clamp(6px,.8vw,18px)}
+#home .utility button{height:100%;min-width:0;width:clamp(42px,3vw,62px);padding:0;border-radius:50%;color:white}
+#home .utility #envOpen{width:auto;padding:0 clamp(14px,1.35vw,30px);gap:.7vw;border-radius:50px;
+ font-size:clamp(14px,1.04vw,22px);background:linear-gradient(115deg,#d8f4ffe8,#acdfffdb);color:#0a2d49}
+#home .utility #envHomeTime{font:600 clamp(15px,1.18vw,24px) Bahnschrift,Arial;letter-spacing:.4px}
+#home .utility svg{width:clamp(20px,1.5vw,30px);height:auto}
+#home .utility #audioLabel{display:none}
+#home .wordmark{top:27.55%;font:350 min(4.5vw,8dvh)/1.2 var(--body);letter-spacing:.32em;text-indent:.055em;text-shadow:0 2px 16px #07101a99}
+#home .wordmark svg{width:min(33.63vw,60dvh);height:auto;display:block;margin-top:3.33dvh;stroke:var(--azure);stroke-width:9.2;stroke-linecap:butt;stroke-linejoin:miter;filter:drop-shadow(0 1px 7px #0003)}
+#home .showcar{left:calc(var(--side) + .32vw);top:61.66%;padding-left:1.36vw;border-left:2px solid var(--azure);display:grid;gap:1dvh;white-space:nowrap;text-shadow:0 2px 8px #081622}
+#home #fleetPosition{font:500 clamp(13px,1vw,23px)/1.3 Bahnschrift,Arial;color:var(--azure);letter-spacing:.14em}
+#home #homeModel{font:550 clamp(20px,min(1.91vw,3.65dvh),44px)/1.23 var(--body);letter-spacing:.1em}
+#home .showcar span{gap:.6vw;font-size:clamp(14px,1vw,22px);line-height:1.32;color:#dbe9fa;letter-spacing:2px}
+#home #carDot{margin:0;width:.87em;height:.87em}
+#home #garageNotice{position:static;font:500 11px/1.1 var(--body);letter-spacing:.08em}
+#home .homeActions{right:var(--side);bottom:var(--base);display:flex;align-items:center;gap:2vw}
+#home .homeActions button{overflow:visible;margin:0;position:static;white-space:nowrap;
+ height:var(--row);padding:0 1.1vw;gap:1vw;font:550 clamp(16px,1.44vw,30px)/1.2 var(--body);letter-spacing:.09em;
+ border:1px solid transparent;transform:none;touch-action:manipulation;border-radius:clamp(12px,1.15vw,25px)}
+#home .homeActions button>svg{width:1.16em;display:block;height:auto;stroke-width:1.75;color:inherit;flex-shrink:0}
+
+#home .homeActions #free{color:var(--ice-ink);background:var(--ice-main);border-color:#dff9ffba;box-shadow:var(--ice-rim);font-weight:720;padding:0 1.65vw;width:18.3vw;justify-content:flex-start;margin-right:1.15vw}
+#home .homeActions #free b{margin-left:auto;display:grid;place-items:center;flex:none;
+ width:1.57em;aspect-ratio:1;border-radius:50%;color:#0b2b47;background:linear-gradient(145deg,#ffdf8f,#ffbc40);box-shadow:inset 0 1px #fffcd8,0 2px 6px #81561625}
+#home #free b svg{display:block;width:.9em;height:auto;transition:transform .16s}
+#home .place{margin-left:auto;gap:1vw;font:500 clamp(13px,1.07vw,24px) var(--body);color:#cbd9eb;letter-spacing:2px;text-shadow:0 1px 5px #091327;white-space:nowrap}
+#home .place svg{width:1.3em;height:auto}
+#home .homeActions :is(#race,#garageOpen,#credits),#home .utility :is(#audioToggle,#homeFull){
+ color:#f6faff;box-shadow:none;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+ text-shadow:0 1px 8px #081222cc;transition:background .16s,border-color .16s,box-shadow .16s}
+#home .utility :is(#audioToggle,#homeFull) svg{filter:drop-shadow(0 1px 3px #07163177)}
+#home :is(.homeActions,.utility) button:focus-visible{outline:2px solid var(--azure);outline-offset:3px}
+#home :is(.homeActions,.utility) :is(#race,#garageOpen,#credits,#audioToggle,#homeFull):is(:hover,:focus-visible,:active){
+ background:var(--ice-mid);border-color:#ceefff55;box-shadow:var(--ice-depth);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#home .homeActions #free:hover b svg{transform:translateX(2px)}
+#home .trialLink{position:relative}
+#home .record{display:flex;align-items:center;position:absolute;bottom:calc(100% + 10px);left:50%;width:max-content;transform:translateX(-50%);color:white;
+ padding:12px 17px;gap:9px;border-radius:14px;background:#122940ed;box-shadow:var(--ice-depth);font-size:13px;
+ visibility:hidden;pointer-events:none}
+#home .record svg{width:18px;color:var(--azure)}
+#home .record b{font-size:15px}
+#home .trialLink:is(:hover,:focus-within) .record{visibility:visible}
+@media(max-width:1100px),(max-height:580px){
+ body #home{--row:clamp(42px,10dvh,56px);--top:max(4dvh,env(safe-area-inset-top));--base:max(5dvh,env(safe-area-inset-bottom))}
+ #home .mast,#home .utility{height:38px}
+ #home .homeActions{gap:1.5vw}
+ #home .homeActions button{font-size:clamp(14px,1.6vw,18px);letter-spacing:.04em}
+ #home .homeActions #free{width:20vw}
+ #home .showcar{top:59%;gap:.7dvh;padding-left:13px}
+ #home #homeModel{font-size:clamp(16px,min(2.4vw,4.8dvh),22px)}
+ #home #fleetPosition,#home .showcar span{font-size:12px}
+ #home .utility button{width:38px}
+ #home .place{font-size:12px;letter-spacing:.5px}
+}
+@media(max-width:800px),(max-height:375px){
+ #home .homeActions .place{display:none}
+ #home .homeActions{justify-content:space-between;gap:0}
+ #home .homeActions #free{width:auto;gap:10px;min-width:23vw}
+ #home #carDot{margin-right:3px}
+}
+@media(max-aspect-ratio:1/1){
+ body #home{--row:clamp(39px,5.9dvh,61px);--top:max(3dvh,env(safe-area-inset-top));--base:max(3dvh,env(safe-area-inset-bottom));
+ background:linear-gradient(#0613268c,transparent 49%,#04112515 63%,#051125f2),linear-gradient(115deg,#06132b82,transparent 44%)}
+ #home .wordmark{top:14%;font-size:min(9vw,5.5dvh)}
+ #home .wordmark svg{width:min(64vw,38dvh);margin-top:1.6dvh}
+ #home .showcar{top:auto;bottom:calc(var(--base) + var(--row)*2 + 3.2dvh);padding-left:10px;column-gap:14px;grid-template-columns:auto auto;align-items:center}
+ #home #homeModel{font-size:18px}
+ #home #fleetPosition{grid-column:span 2}
+ #home #garageNotice{position:absolute;top:0;left:108%}
+ #home .showcar span{font-size:13px;letter-spacing:.5px}
+ #home .homeActions{display:grid;grid-template-columns:1fr 1fr;gap:1dvh 2vw}
+ #home .homeActions button,#home .homeActions #free{width:100%;padding:0 4vw;justify-content:flex-start;margin:0;gap:2.2vw;font-size:clamp(14px,3.8vw,19px)}
+ #home .homeActions :is(#race,#garageOpen,#credits){background:var(--ice-mid);border-color:#ceefff55;box-shadow:var(--ice-depth)}
+ #home .trialLink .record{left:auto;right:0;transform:none}
+ #home .homeActions .place{display:none}
+ #home .mast{font-size:11px;letter-spacing:2px}
+ #home .mast svg{width:46px}
+ #home .utility{right:var(--side);gap:2px}
+ #home .utility #envOpen{font-size:12px;padding:0 11px;gap:5px}
+ #home .utility button{width:34px}
+ #home .utility svg{width:18px}
+}
+@media(max-width:560px) and (orientation:landscape){
+ #home .homeActions button{font-size:12px}
+ #home .homeActions #free{min-width:0;margin:0;gap:6px}
+ #home .homeActions #free b{display:none}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #home .wordmark{top:23%}
+ #home .showcar{top:55%;gap:1px}
+ #home #fleetPosition{font-size:10px}
+
+}
+
+#home .utility #audioToggle[aria-pressed=false]{color:var(--azure);background:var(--ice-mid)}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>紫金港 · DRIVE | 蓝调夜航 · 22</title>
+<style>/*STYLE*/</style></head>
+<body data-scene="menu" data-mode="free">
+<canvas id="world" tabindex="-1" aria-label="紫金港校园驾驶区"></canvas>
+<div id="shade"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M0 34 13 4h10L10 34zm15 0L28 4h20L35 34H25l9-21h-1L24 34z"/></svg>
+<div><strong>紫金港 <i>/</i> <b id="location">南门计时</b></strong><small id="modelTag">ZIJINGANG　·　QIXIA GT</small></div></div>
+<section id="guidance"><svg id="routeIcon" viewBox="-2 0 34 32" aria-hidden="true"><path id="navShape"/></svg><div><b id="instruction">穿过西拱门</b><span id="details"></span></div></section>
+<button id="envLive" title="环境设置 (E)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envSunIcon"/></svg><b></b></button>
+<nav>
+<button id="camera" aria-label="切换视角 (C) · 当前为追车" title="切换视角 (C) · 当前为追车"><svg viewBox="0 0 24 24"><path d="M3 6.8h4l1.8-2.6h6.4L17 6.8h4a1 1 0 0 1 1 1V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7.8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg><span id="cameraName">追车</span><kbd>C</kbd></button>
+<button id="reset" title="回到当前出发点"><svg viewBox="0 0 24 24"><path d="M4 5v6h6 M4 11a8 8 0 1 1 2 7"/></svg><span>复位</span><kbd>R</kbd></button>
+<button id="info" aria-label="操作说明" title="操作说明 (H)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85q-1 .4-1 1.65m0 3v.1"/></svg></button>
+<button id="full" aria-label="全屏" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4H9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/></svg></button>
+<button id="pause" aria-label="暂停" title="暂停 (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5V19 M16 5V19" stroke-width="3.4"/></svg></button>
+</nav></header>
+<div id="note" role="status"></div>
+<section id="clock">
+<div class="timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 6V2M9 2H15M18 8L20 6M12 14L15 10"/></svg><div><b id="time">00:00</b><b id="hundredths">.00</b></div><em id="phase">起步计时</em></div>
+<div class="track"><div id="fill"></div></div><div class="reading"><strong id="percent">0%</strong><span>剩余 <i id="distance">489 m</i></span></div></section>
+<footer>
+<button id="mapToggle" title="放大附近道路 (M)" aria-label="放大附近道路 (M)"><canvas id="mini" width="512" height="512"></canvas><b>N</b><em id="zoomSign">+</em></button>
+<div id="instrument">
+<canvas id="dial" width="520" height="520" aria-label="模拟转速表"></canvas>
+<div class="dialType">RPM × 1000</div><div id="gripTag" hidden></div><b id="speed">0</b><small>KM/H</small><i id="gear">N</i>
+</div>
+<div class="legend" id="keyTips"><span><kbd data-key="gas">W</kbd> 加速</span>
+<span><kbd data-key="brake">S</kbd> 制动 / 倒车</span>
+<span><kbd data-key="left">A</kbd><kbd data-key="right">D</kbd> 转向</span>
+<span><kbd data-key="hand">空格</kbd> 手刹</span>
+</div>
+</footer>
+<div id="touch"><div><button data-key="left" aria-label="左转">◀</button><button data-key="right" aria-label="右转">▶</button></div><div><button data-key="hand">手刹</button><button data-key="brake">刹 / 倒</button><button data-key="gas">加速</button></div></div>
+<section id="home" aria-label="主菜单">
+ <div class="mast">
+  <svg aria-hidden="true" viewBox="0 0 130 51"><path d="M2 12h43V8h40v4h43v4H2zM6 18h118v24h-4v-9a8 8 0 0 0-16 0v9h-5V32a9 9 0 0 0-18 0v10h-5V31a11 11 0 0 0-22 0v11h-5V32a9 9 0 0 0-18 0v10h-5v-9a8 8 0 0 0-16 0v9H6zM64 8V0h2v1h11v5H66v2M0 45h130v2H0z"/></svg> ZIJINGANG
+ </div>
+ <div class="utility">
+ <button id="envOpen" title="环境设置 (E)" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envSunIcon"/></svg><b id="envHomeTime"></b>环境
+ </button>
+ <button id="audioToggle" aria-label="音效" title="切换音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg><span id="audioLabel">音效开启</span></button>
+ <button id="homeFull" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9 M15 4H20V9 M4 15V20H9 M15 20H20V15"/></svg></button>
+ </div>
+ <h1 class="wordmark" aria-label="紫金港 DRIVE">紫金港
+  <svg viewBox="0 0 565 91" aria-hidden="true"><g transform="skewX(-8) translate(12 0)"><path d="M0 8h54a37 37 0 0 1 0 74H5V31M137 8h76a18 18 0 0 1 0 36h-71v42m45-42 47 40M281 3v83M322 5l54 77h9l53-77M474 8h78M552 45h-74v37h74"/></g></svg>
+ </h1>
+ <div class="showcar">
+  <small id="fleetPosition"></small><b id="homeModel"></b>
+  <span><i id="carDot"></i><span id="paintLabel"></span></span>
+  <small id="garageNotice" hidden>仅本次打开有效</small>
+ </div>
+ <nav class="homeActions" aria-label="驾驶模式与设置">
+  <button id="free" title="全校地图 · 自由驾驶">
+   <svg viewBox="0 0 24 24"><path d="M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16M15 5v16"/></svg>自由驾驶
+   <b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></b>
+  </button>
+  <div class="trialLink">
+   <button id="race" aria-describedby="bestLabel best" title="计时挑战 · 5 条赛道"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M12 5.5V2M9 2H15M18 8L20 6M12 14L15 10"/></svg>计时挑战</button>
+   <div class="record"><svg viewBox="0 0 24 24"><path d="M7 4H17V10a5 5 0 0 1-10 0ZM7 6H3Q3 13 8 12M17 6H21Q21 13 16 12M12 15V20M7 21H17"/></svg><span id="bestLabel">个人最佳</span><b id="best">--:--.--</b></div>
+  </div>
+  <button id="garageOpen" title="我的车库 (G)"><svg viewBox="0 0 24 24"><path d="M2 20V8l10-5 10 5v12M5 18v-4l2-4h10l2 4v4H5zm0-4h14M7 18v2m10-2v2"/></svg>我的车库</button>
+  <button id="credits" title="操作与署名 (H)"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>操作与署名</button>
+  <span class="place"><svg viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13zm3-13a3 3 0 1 0-6 0 3 3 0 1 0 6 0"/></svg>南大门　/　杭州</span>
+ </nav>
+</section>
+<div id="countdown" hidden aria-live="polite"><b id="counter"></b><small id="countHint"></small></div>
+<section id="results" hidden aria-label="计时成绩">
+ <article><div class="eyebrow"><i></i>紫金港　/　<span id="resultCourse">南门计时</span></div>
+ <h1 id="resultLabel">赛段完成</h1><strong id="score"></strong>
+ <div class="statistics"><div>个人最佳<b id="recordTime"></b></div><div>最高时速<b id="peakSpeed"></b></div><div>碰撞次数<b id="impactTotal"></b></div></div>
+ <p id="compared"></p><div class="choices"><button id="again">再跑一次　↻</button><button id="resultHome">主菜单</button></div></article>
+</section>
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+  <g id="envSunIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+  <g id="envCloudIcon"><path d="M7 19a5 5 0 0 1-.6-9.96 6.5 6.5 0 0 1 12.7 1.75A4.13 4.13 0 0 1 18 19Z"/><path d="M6.4 9a5 5 0 0 1 4 1.25"/></g>
+  <g id="envRainIcon"><path d="M5 15a4.6 4.6 0 0 1 1-9 6 6 0 0 1 11.4 1A4.4 4.4 0 0 1 19 15M9 13l-3 7m8-7-4 10m8-7-2 5"/></g>
+  <g id="envSnowIcon"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M3 10l4-1-1-4m12 14-1-4 4-1M2.5 17.5l19-11M6 19l1-4-4-1m18-4-4-1 1-4"/></g>
+  <g id="envMoonIcon"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3ZM18 2.6v5m-2.5-2.5h5"/></g>
+ </defs>
+</svg>
+<dialog id="envPanel" aria-labelledby="envTitle">
+ <div id="envPreview">
+  <button id="envBack" aria-label="取消环境设置并返回" title="取消并返回 (Esc)"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h17"/></svg></button>
+  <div id="envDragHint"><svg viewBox="0 0 24 24"><path d="M6 8l-4 4 4 4m12-8 4 4-4 4M2 12h20"/></svg>左右拖动环视</div>
+ </div>
+ <div id="envSide">
+  <div class="envRow">
+   <div><small>ZIJINGANG　/　ENVIRONMENT</small><h2 id="envTitle">环境设置</h2></div>
+   <div class="envHeadActions">
+    <button id="envDynamic" type="button" aria-pressed="false" title="自由驾驶中自动演变天气">动态天气</button>
+    <button id="envReset" type="button"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>恢复默认</button>
+   </div>
+  </div>
+  <div class="envChoices envWeather" role="group" aria-label="天气">
+   <button id="sunny"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envSunIcon"/></svg>晴天</button>
+   <button id="cloudy"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envCloudIcon"/></svg>阴天</button>
+   <button id="rain"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envRainIcon"/></svg>雨天</button>
+   <button id="snow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envSnowIcon"/></svg>雪天</button>
+  </div>
+  <div class="envTimeBlock">
+   <div class="envRow"><label for="envTime">出发时间</label><output id="envTimeValue" for="envTime"></output></div>
+   <input type="range" id="envTime" min="0" max="1439" step="1">
+   <div class="envScale" aria-hidden="true"><i>00</i><i>06</i><i>12</i><i>18</i><i>24</i></div>
+   <div class="envChoices envPresets" role="group" aria-label="快速选择时段">
+    <button data-minute="390" title="06:30"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6.5 17a5.5 5.5 0 0 1 11 0M2 11l1.5 1M22 11l-1.5 1M12 8V2m-3 3 3-3 3 3"/></svg>清晨</button>
+    <button data-minute="720" title="12:00"><svg viewBox="0 0 24 24"><use href="#envSunIcon"/></svg>正午</button>
+    <button data-minute="1050" title="17:30"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6.5 17a5.5 5.5 0 0 1 11 0M2 11l1.5 1M22 11l-1.5 1M12 2v6m-3-3 3 3 3-3"/></svg>黄昏</button>
+    <button data-minute="1260" title="21:00"><svg viewBox="0 0 24 24"><use href="#envMoonIcon"/></svg>夜晚</button>
+   </div>
+  </div>
+  <div class="envCycle">
+   <div class="envRow"><b>昼夜循环</b><span id="envDuration"></span></div>
+   <div class="envChoices" role="group" aria-label="昼夜循环速度">
+    <button data-period="0">固定</button>
+    <button data-period="60" title="60 分钟一昼夜">慢速</button>
+    <button data-period="24" title="24 分钟一昼夜">标准</button>
+    <button data-period="12" title="12 分钟一昼夜">快速</button>
+   </div>
+  </div>
+  <div class="envCommit">
+   <p>仅自由驾驶支持昼夜循环，计时挑战固定出发时间。</p>
+   <p id="envStorage" hidden>设置仅本次打开有效。</p>
+   <button id="envApply">应用环境<svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M20 12H3"/></svg></button>
+  </div>
+ </div>
+</dialog>
+<dialog id="garage" aria-label="我的车库">
+ <div id="turntable">
+  <div class="garageHead"><button id="garageBack" aria-label="取消并返回主菜单"><svg viewBox="0 0 24 24"><path d="M14 5L7 12L14 19M8 12H21"/></svg></button><strong>我的车库</strong><small id="carSerial"></small></div>
+  <div class="heroLabel"><b id="carHero"></b><span id="carFeature"></span></div>
+  <div class="orbit"><button id="orbitLeft" aria-label="向左旋转">‹</button><span>拖动旋转　360°</span><button id="orbitRight" aria-label="向右旋转">›</button></div>
+ </div>
+ <section id="garageSide">
+  <div class="garageTrim"><small>ZIJINGANG　/　GARAGE</small><h2>选择车辆</h2></div>
+  <div id="carList" role="group" aria-label="车辆"></div>
+  <div class="paintTitle"><b>车身配色</b><span id="paintName"></span></div>
+  <div id="paints" role="group" aria-label="车漆颜色"><label id="bespoke" title="自定义颜色"><input type="color" id="customPaint" aria-label="自定义颜色"><b>+</b></label></div>
+  <button id="factoryPaint">恢复原厂色</button>
+  <div class="applyWrap"><p>三款车采用相同的动力与操控设定。</p><button id="useCar">使用这辆车　→</button></div>
+ </section>
+</dialog>
+<dialog id="coursePanel" aria-labelledby="courseHeading">
+<div class="courseHead"><div><small>ZIJINGANG　/　TIME TRIAL</small><h2 id="courseHeading">选择赛道</h2></div><button id="courseExit" aria-label="返回主菜单">×</button></div>
+<div class="courseLayout"><div id="courseList" role="group" aria-label="校园赛道"></div>
+<div class="courseDetail"><div class="courseChart"><canvas id="courseMap" width="1200" height="500"></canvas></div>
+<div class="courseMeta"><b id="courseTitle"></b><span id="courseStats"></span></div>
+<p id="courseSummary"></p><div class="courseInfo"><span id="courseBest"></span><button id="launch">开始挑战　→</button></div></div></div></dialog>
+<dialog id="atlasPanel" aria-label="全校地图">
+<header><div><small>ZIJINGANG　/　自由驾驶</small><h2>全校地图</h2></div><button id="atlasExit">继续驾驶　×</button></header>
+<div id="atlasLayout"><div id="atlasField"><strong>↑ N</strong><div id="here"></div></div><div id="places"></div></div>
+<p>青色圆环是你的位置。选择编号或地名立即出发，按 R 可回到所选地点。</p></dialog>
+<dialog id="panel">
+<small>ZIJINGANG　/　ZIJINGANG</small><h1 id="heading">已暂停</h1><div id="split"></div>
+<p id="raceHelp">倒计时结束即开始计时。穿过西拱门，在旗台右转，从东幅桥冲线。偏离路线时，跟随橙色指针返回。</p>
+<button id="pauseEnv"><svg viewBox="0 0 24 24"><use href="#envSunIcon"/></svg>环境设置<kbd>E</kbd></button>
+<div id="beamRow"><label for="beams">前照灯</label><select id="beams"><option value="auto">自动</option><option value="low">近光</option><option value="high">远光</option><option value="off">关闭</option></select></div>
+<div id="qualityRow"><label for="qualitySelect">画质分级</label><select id="qualitySelect"><option value="auto">自动</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">精致</option></select></div>
+<div class="manual"><p><b>L / Shift L</b> 切换灯光 / 远近光，雨雪和夜间自动亮灯</p><p><b>E</b> 在主菜单或自由驾驶中调整天气与时间，支持动态天气过渡</p><p><b>路面抓地</b> 雨天积水与积雪融化会降低抓地力，注意弯前减速</p><p><b>G</b> 在主菜单打开车库，拖动车辆旋转预览</p><p><b>W / S</b> 加速 / 制动，停稳后继续按 S 倒车</p><p><b>A / D</b> 左右转向，也可用方向键驾驶</p><p><b>空格</b> 转弯时短按手刹，松开恢复抓地</p><p><b>C / 1–3</b> 切换视角 / 直接选追车、高位、引擎盖</p><p><b>M</b> 自由驾驶打开全校地图，计时挑战切换缩放</p><p><b>R / Esc</b> 回到起点 / 暂停或继续</p></div>
+<label class="stable"><input type="checkbox" id="stable">稳定镜头<span>固定视野，关闭转弯偏移和加减速反馈</span></label><div id="options"><label><input type="checkbox" checked id="showMap">小地图</label><label><input type="checkbox" checked id="showTips">按键提示</label></div><p id="limits">沿道路和桥面行驶，留意建筑、树干、灯杆及护栏。镜头遇到遮挡会自动拉近。撞停后按 S 倒车，落水或越界会返回当前出发点。</p>
+<label id="volumeBox">音效音量<input id="volume" type="range" min="0" max="100" value="48"><output id="volumeText">48%</output></label><div class="actions"><button id="restart">重新开始</button><button id="resume">继续驾驶　→</button></div>
+<button id="leave">返回主菜单</button><details><summary>场景与授权</summary><p>非官方校园模型。<a href="https://github.com/huahuo359/zijingang-atlas">Zijingang Atlas contributors</a>，裁切、简化和材质转换，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。路网 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。天空 Kloofendal 48d Partly Cloudy，Greg Zaal / Poly Haven，CC0。Three.js r169，MIT。</p></details></dialog>
+<div id="loading"><div><small>ZIJINGANG　/　ZIJINGANG</small><h1>紫金港 DRIVE</h1><progress value="4" max="100"></progress><p id="status">正在准备试驾…</p></div></div>
+<script id="sources" type="application/json">ASSET_BUNDLE</script>
+<script type="module">/*SCRIPT*/</script>
+</body></html>

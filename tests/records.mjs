@@ -1,0 +1,12 @@
+import {strict as assert} from 'node:assert';
+import {BestTime} from '../src/records.mjs';
+let saved;const store={getItem:()=>saved,setItem:(_,v)=>saved=v};
+const a=new BestTime(()=>store);assert.equal(a.value,null);
+assert.equal(a.finish(45.356).score,4535);assert.equal(saved,'4535');
+assert.equal(a.finish(46).improved,false);assert.equal(a.finish(45.351).improved,false);
+assert(a.finish(43.879).improved);assert.equal(new BestTime(()=>store).value,4387);
+const ram=new BestTime(()=>{throw Error('blocked')});
+assert(!ram.finish(42).local);assert.equal(ram.finish(48).best,4200);
+const full=new BestTime(()=>({getItem:()=>null,setItem:()=>{throw Error('quota')}}));
+assert(!full.finish(42).local);
+console.log('PASS: per-browser best, equality, slower time, improved time, memory fallback');

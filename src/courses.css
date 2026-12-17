@@ -1,0 +1,43 @@
+#coursePanel{padding:clamp(16px,2.6vw,32px);width:min(924px,95vw);max-width:none;max-height:95dvh;background:linear-gradient(125deg,#142a39,#0b1926 73%);box-shadow:0 24px 80px #02101cb3}
+#coursePanel::backdrop{background:#030d19a6;backdrop-filter:blur(12px)}
+.courseHead,.courseMeta,.courseInfo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.courseHead{margin-bottom:20px}.courseHead h2{margin:6px 0 0;font-size:27px;letter-spacing:2px}
+#courseExit{height:40px;min-width:40px;border-radius:50%;font:25px Arial;background:#ffffff0a}
+.courseLayout{display:grid;grid-template-columns:34% minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+#courseList{display:grid;gap:8px;grid-template-rows:repeat(5,1fr)}
+#courseList button{text-align:left;border:1px solid #d3eafb21;border-radius:12px;justify-content:flex-start;gap:14px;padding:10px 14px;background:#dbeaff06;min-height:62px;height:auto;touch-action:pan-y}
+#courseList button:hover{background:#dbeaff12}
+#courseList button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(105deg,#ffbe4726,#ffbf5009);color:var(--gold)}
+#courseList i{font:italic 800 19px Arial;color:#8aa7ba}#courseList b{font-size:16px;white-space:nowrap}
+#courseList small{font:12px "Microsoft YaHei UI";letter-spacing:0;margin-top:5px;color:#a5bac9}
+#courseList strong{margin-left:auto;font:italic 700 14px Arial;white-space:nowrap}
+#courseList button[aria-pressed=true] i{color:var(--gold)}
+.courseDetail{display:flex;flex-direction:column;min-width:0}
+.courseChart{border:1px solid #bdeaff2b;border-radius:14px;overflow:hidden;position:relative}
+.courseChart:after{content:'↑ N';position:absolute;top:12px;right:14px;font:bold 12px Arial;color:#c8dae2}
+#courseMap{display:block;width:100%;aspect-ratio:2.4}
+.courseMeta{margin-top:14px}.courseMeta b{font-size:20px}.courseMeta span{font-size:12px;color:#b4cedc}
+#courseSummary{margin:6px 0 12px;font-size:13px;line-height:1.65}
+.courseInfo{margin-top:auto}#courseBest{font-size:13px;color:#c9dce5;font-variant-numeric:tabular-nums}
+#launch{font-size:16px;font-weight:800;letter-spacing:1px;background:var(--gold);color:#121d28;width:42%;border-radius:11px}#launch:hover{background:#ffd07d}
+@media(max-width:760px){
+ .courseLayout{grid-template-columns:1fr;gap:14px}#coursePanel{width:min(96vw,530px);padding:16px}
+ .courseHead{margin-bottom:12px}.courseHead h2{font-size:21px}
+ #courseList{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #courseList button{min-height:58px;flex-direction:column;align-items:start;padding:8px;gap:4px}
+ #courseList i{display:none}#courseList b{font-size:13px}#courseList small{font-size:10px;margin-top:3px}
+ #courseList strong{margin:0;font-size:12px}.courseMeta{margin-top:9px}.courseMeta b{font-size:17px}
+ #courseBest{font-size:12px}#courseSummary{font-size:12px}
+}
+@media(max-height:535px) and (min-aspect-ratio:1.25){
+ #coursePanel{width:97vw;padding:12px 16px}.courseHead h2{font-size:18px;margin:0}.courseHead small,#courseList small,#courseList i{display:none}
+ .courseHead{margin-bottom:6px}#courseExit{height:30px;min-width:30px}
+ .courseLayout{grid-template-columns:33% minmax(0,1fr);gap:14px}
+ #courseList{grid-template-columns:1fr;grid-template-rows:repeat(5,1fr);gap:4px}
+ #courseList button{min-height:34px;flex-direction:row;align-items:center;padding:4px 8px;gap:3px}
+ #courseList b,#courseList strong{font-size:12px}#courseList strong{margin-left:auto}
+ #courseMap{height:35dvh;object-fit:contain;background:#122835}
+ .courseMeta{margin-top:5px}.courseMeta b{font-size:15px}
+ #courseSummary{margin:3px 0 6px;line-height:1.4;font-size:11px}#launch{height:35px;font-size:13px}
+ #courseBest{font-size:11px}
+}

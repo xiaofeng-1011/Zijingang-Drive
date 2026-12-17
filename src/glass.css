@@ -1,0 +1,84 @@
+/* Shared paint layer. Each panel owns sizing, positioning and touch actions. */
+:root{
+ --ice-main:radial-gradient(ellipse 85% 150% at 13% 0%,#effcff9c,transparent 82%),
+  linear-gradient(117deg,#b9e9ffdc 0%,#a8daffd9 56%,#c3eeffe6 100%);
+ --ice-mid:linear-gradient(124deg,#a8deff38,#6cb6ff17 65%,#abe6ff26),#102e4cba;
+ --ice-ink:#0a2d49;
+ --ice-light:#f3fbff;
+ --ice-edge:#c5ecff;
+ --ice-depth:inset 0 1px #f9ffff6b,inset 0 -2px 3px #83c6ff1c,0 4px 14px #031f4029;
+ --ice-rim:inset 0 1px #ffffffb0,inset 0 -1px 2px #ffffff75,0 4px 18px #00193229;
+}
+/* Frost on floating controls; lists use a translucent tint over their solid panels. */
+body :is(#home button,header nav button,#envLive,#note,#touch button,#results button,
+ #panel button,#panel select,#envPanel button,#garage button,#coursePanel button,#atlasPanel button){
+ background:var(--ice-mid);
+ color:var(--ice-light);
+ border-color:#ceefff66;
+ box-shadow:var(--ice-depth);
+ transition:filter .16s,box-shadow .18s,border-color .18s;
+}
+body :is(#home button,header nav button,#envLive,#note,#touch button,#envBack,#garageBack,.orbit button){
+ -webkit-backdrop-filter:blur(16px) saturate(140%);
+ backdrop-filter:blur(16px) saturate(140%);
+}
+body :is(#carList,#courseList,#places,#envSide) button{
+ background:linear-gradient(118deg,#86cfff22,#429ded0e);
+ border-color:#a6dbff40;
+ box-shadow:inset 0 1px #e4f7ff12;
+ backdrop-filter:none;
+}
+body :is(#envOpen,#envLive,#pause,#beams,#qualitySelect,#resume,#launch,#envApply,#useCar,#again,#atlasExit,
+ #touch [data-key=gas],#atlasField button,#carList [aria-pressed=true],#courseList [aria-pressed=true],#envSide [aria-pressed=true]){
+ background:var(--ice-main);
+ color:var(--ice-ink);
+ border-color:#e4f8ffbf;
+ box-shadow:var(--ice-rim);
+ color-scheme:light;
+}
+body :is(#envLive,#beams,#qualitySelect,#restart,#resume,#leave,header nav button){border-radius:13px}
+body :is(#beams,#qualitySelect){border-radius:10px;cursor:pointer}
+body :is(#beams,#qualitySelect) option{background:#edf8ff;color:var(--ice-ink)}
+body #panel input{accent-color:#a6e0ff}
+body :is(#envLive,#envOpen) svg{color:#115d8b}
+body :is(#camera,#pauseEnv) svg,body #places b{color:var(--ice-edge)}
+body #note{border-radius:24px;background:linear-gradient(135deg,#356384d9,#132e4dda);
+ box-shadow:inset 0 0 0 1px #c7eeff6b,inset 0 1px #efffff57,0 4px 12px #02142517}
+body :is(header nav,#pauseEnv) kbd{border-color:#e1f5ff52;background:#cbeeff24;border-radius:6px}
+body #panel #leave{background:linear-gradient(135deg,#b5e6ff21,#90ccff10);border-color:#bfe8ff5c;color:#d4efff;box-shadow:inset 0 1px #fff1}
+body #restart:before,body #leave:before{
+ content:"";width:17px;height:17px;background:currentColor;flex:none;
+ -webkit-mask:var(--symbol) center/contain no-repeat;mask:var(--symbol) center/contain no-repeat;
+}
+body #restart{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M4 5v6h6M4 11a8 8 0 1 1 2 7'/%3E%3C/svg%3E")}
+body #leave{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-linecap='round' stroke-width='2' d='M2 11 12 3l10 8M5 10v10h5v-6h4v6h5V10'/%3E%3C/svg%3E")}
+body :is(#courseList,#carList) button[aria-pressed=true] :is(svg,i,small){color:#1a425c}
+body :is(#carList,#courseList) button:not([aria-pressed=true]) :is(svg,i,small){color:#b4d3e8}
+body #carList button[aria-pressed=true] svg{color:#39729a}
+body #envSide #envReset,body #garageSide #factoryPaint{
+ border-radius:9px;background:#8ad5ff14;box-shadow:0 0 0 4px #8ad5ff14;color:#c6ebff
+}
+body #mapToggle{border-color:var(--ice-edge)}
+body #mapToggle :is(b,em){background:var(--ice-mid);border-color:#ade1ffbb}
+body #atlasField button{border-color:#f2fcff;box-shadow:0 2px 6px #05192888,inset 0 1px #f4fcff}
+body #atlasField button:is(.focus,:hover,:focus-visible){background:#174d76;color:white;border-color:#fff;box-shadow:0 0 0 4px #a5eaff75}
+body #places button:hover{background:var(--ice-main);color:var(--ice-ink)}
+body #places button:hover b{color:#1b527c}
+body #paints :is(button,#bespoke){background:#c2e9ff10;border-color:transparent;box-shadow:inset 0 0 0 1px #c8efff36;backdrop-filter:none}
+body #paints :is(button[aria-pressed=true],#bespoke.custom){border-color:var(--ice-edge);box-shadow:0 0 10px #76cdff5e}
+body #paints :is(button,#bespoke):hover{border-color:#f1fbff}
+body :is(button,select):focus-visible{outline:3px solid #b7eaff;outline-offset:2px}
+@media(hover:hover){
+ body :is(#home,header,#panel,#results,#coursePanel,#garage,#envPanel,#atlasPanel) :is(button,select):hover{
+  filter:brightness(1.11);border-color:#e1faff;box-shadow:inset 0 1px #fff9,0 2px 14px #68c6ff32
+ }
+}
+body :is(#home,header,#panel,#results,#coursePanel,#garage,#envPanel,#atlasPanel) button:active{
+ filter:brightness(.91);box-shadow:inset 0 2px 5px #01193038
+}
+body #touch button:is(.pressed,:active),body header nav button.pressed{
+ background:linear-gradient(#f4fdff,#8bdaff);color:#062844;border-color:white;
+ box-shadow:inset 0 3px 8px #245b8388,0 0 12px #78daff77
+}
+@media(max-width:380px),(max-height:460px){body #restart:before{display:none}}
+@media(prefers-reduced-motion:reduce){body :is(button,select,button svg){transition:none!important}}

@@ -1,0 +1,15 @@
+# Local builds and test output
+/dist/
+/review/
+/verification.json
+/Zijingang-Drive-*.html
+/Zijingang-Drive-*.zip
+/*.png
+/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
