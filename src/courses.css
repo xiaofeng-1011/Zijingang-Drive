@@ -41,3 +41,15 @@
  #courseSummary{margin:3px 0 6px;line-height:1.4;font-size:11px}#launch{height:35px;font-size:13px}
  #courseBest{font-size:11px}
 }
+
+@media(max-width:405px) and (orientation:portrait){
+ #courseList button{padding:7px 5px}
+ #courseList small{display:none}
+ #courseList b{font-size:12px}
+ #courseStats{font-size:11px}
+ .courseMeta b{font-size:15px}
+}
+@media(min-width:761px) and (max-width:945px){
+ #courseList button{padding:9px;gap:7px}
+ #courseList i{display:none}
+}

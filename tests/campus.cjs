@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,200))});
   const state=()=>p.evaluate(()=>inspectDrive()),shot=async name=>{if(process.env.CAPTURE)await p.screenshot({path:name+'.png'})};
   await p.context().setOffline(true);
-  await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+  await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
   await p.waitForFunction(()=>window.inspectDrive||document.querySelector('#status').textContent.includes('失败'));
   if(!await p.evaluate(()=>!!window.inspectDrive))throw Error(await p.innerText('#status'));
   await p.click('#free');await p.waitForFunction(()=>inspectDrive().seconds>0);
@@ -27,7 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await p.locator('#atlasField button').nth(1).click();await p.waitForFunction(()=>inspectDrive().spot==='启真湖北岸');
   await p.setViewportSize({width:844,height:390});await p.click('#mapToggle');await shot('wide');
   await p.click('#atlasExit');await p.keyboard.press('Escape');await p.click('#leave');
-  await p.click('#race');await p.click('#launch');const race=await state();assert(!race.campus&&race.z===826.6&&race.yaw===0);
+  await p.click('#race');await p.click('#launch');const race=await state();assert(race.campus&&race.course==='v23-parade'&&race.z===828.846&&race.yaw===0);
   assert.deepEqual(errors,[]);assert(results.every(Boolean),JSON.stringify(results));console.log('9 spawns, driving, resets, map, mode change passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,500),e.stack.split('\n').at(-1).slice(0,200));process.exitCode=1})

@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
  const p=await browser.newPage({viewport:{width:1440,height:900}});
  p.on('pageerror',e=>{console.error(e.message.slice(0,250));errors.push(e.message)});
  p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log(m.type(),m.text().slice(0,160))});
- const url=pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test';
+ const url=pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test';
  const state=()=>p.evaluate(()=>window.inspectDrive());
  const wait=async condition=>p.waitForFunction(condition,null,{timeout:12000});
  const shot=async name=>{if(process.env.CAPTURE)await p.screenshot({path:name+'.png'})};

@@ -10,7 +10,7 @@ old_campus = (
     " data.campusZip=null;"
 )
 new_campus = (
-    " const campusRes=await fetch('./assets/campus.gzbin');\n"
+    " const campusRes=await fetch('./assets/campus.gzbin?v=mapfix');\n"
     " if(!campusRes.ok)throw Error('校园模型下载失败: '+campusRes.status);\n"
     " const stream=campusRes.body.pipeThrough(new DecompressionStream('gzip'));"
 )
@@ -26,7 +26,7 @@ old_drive = (
 new_drive = (
     " const fetchGlb=async u=>{const r=await fetch(u);if(!r.ok)throw Error('模型下载失败: '+u);return new GLTFLoader().parseAsync(await r.arrayBuffer(),'');};\n"
     " const skyJob=new T.TextureLoader().loadAsync('./assets/Kloofendal.jpg');\n"
-    " const [gltf,sky,...vehicles]=await Promise.all([fetchGlb('./assets/Zijingang-South-Gate.glb'),skyJob,...['./assets/Qixia-GT.glb','./assets/Yunchi-RS.glb','./assets/Wangshu-ST.glb'].map(fetchGlb)]);"
+    " const [gltf,sky,...vehicles]=await Promise.all([fetchGlb('./assets/Zijingang-South-Gate.glb?v=mapfix'),skyJob,...['./assets/Qixia-GT.glb','./assets/Yunchi-RS.glb','./assets/Wangshu-ST.glb'].map(fetchGlb)]);"
 )
 assert old_drive in code, "Failed to locate model/car/sky block in drive.js"
 code = code.replace(old_drive, new_drive, 1)
@@ -40,7 +40,7 @@ for name in ASSETS:
 (dist / "index.html").write_bytes(assemble(code, metadata()))
 
 (dist / "_headers").write_text(
-    "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+    "/assets/*\n  Cache-Control: public, max-age=0, must-revalidate\n",
     encoding="utf-8",
 )
 

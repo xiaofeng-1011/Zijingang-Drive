@@ -4,9 +4,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  try{
   const page=await browser.newPage({viewport:{width:1024,height:768},isMobile:true,hasTouch:true}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.context().setOffline(true);
-  await page.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
   await page.waitForFunction(()=>!!window.inspectDrive);
-  const tracks=['south','lake','crescent','oufang','west'],cars=['qixia','yunchi','wangshu'];
+  const tracks=require('../assets/courses.json').map(c=>c.id),cars=['qixia','yunchi','wangshu'];
   const colors=['#cc142c','#16816e','#f5f3ec'];
   for(const [j,car] of cars.entries()){
    const weather=['rain','snow','sunny'][j];
@@ -18,7 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     await page.waitForFunction(()=>inspectDrive().sceneState==='grid');
     const s=await page.evaluate(()=>inspectDrive());
     assert.equal(s.environment.weather,weather);assert.equal(s.environment.minute,1260);assert.equal(s.carId,car);assert.equal(s.paintHex,colors[j]);assert.equal(s.course,track);assert.equal(s.collisions,0);
-    assert.equal(s.v,0);assert.equal(s.hud.time,0);assert.equal(s.hud.next,0);assert.equal(s.campus,i!==0);
+    assert.equal(s.v,0);assert.equal(s.hud.time,0);assert.equal(s.hud.next,0);assert.equal(s.campus,true);
     await page.tap('#pause');await page.tap('#leave');
    }
    await page.tap('#free');await page.waitForFunction(()=>inspectDrive().seconds>0);

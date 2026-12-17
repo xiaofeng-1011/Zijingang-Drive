@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>紫金港 · DRIVE | 蓝调夜航 · 22</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>紫金港 · DRIVE | 全校长赛道 · 23</title>
 <style>/*STYLE*/</style></head>
 <body data-scene="menu" data-mode="free">
 <canvas id="world" tabindex="-1" aria-label="紫金港校园驾驶区"></canvas>
 <div id="shade"></div>
 <header>
 <div class="brand"><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M0 34 13 4h10L10 34zm15 0L28 4h20L35 34H25l9-21h-1L24 34z"/></svg>
-<div><strong>紫金港 <i>/</i> <b id="location">南门计时</b></strong><small id="modelTag">ZIJINGANG　·　QIXIA GT</small></div></div>
+<div><strong>紫金港 <i>/</i> <b id="location">南门大巡游</b></strong><small id="modelTag">ZIJINGANG　·　QIXIA GT</small></div></div>
 <section id="guidance"><svg id="routeIcon" viewBox="-2 0 34 32" aria-hidden="true"><path id="navShape"/></svg><div><b id="instruction">穿过西拱门</b><span id="details"></span></div></section>
 <button id="envLive" title="环境设置 (E)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envSunIcon"/></svg><b></b></button>
 <nav>
@@ -19,7 +19,7 @@
 <div id="note" role="status"></div>
 <section id="clock">
 <div class="timing"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 6V2M9 2H15M18 8L20 6M12 14L15 10"/></svg><div><b id="time">00:00</b><b id="hundredths">.00</b></div><em id="phase">起步计时</em></div>
-<div class="track"><div id="fill"></div></div><div class="reading"><strong id="percent">0%</strong><span>剩余 <i id="distance">489 m</i></span></div></section>
+<div class="track"><div id="fill"></div></div><div class="reading"><strong id="percent">0%</strong><span>剩余 <i id="distance">7.90 km</i></span></div></section>
 <footer>
 <button id="mapToggle" title="放大附近道路 (M)" aria-label="放大附近道路 (M)"><canvas id="mini" width="512" height="512"></canvas><b>N</b><em id="zoomSign">+</em></button>
 <div id="instrument">
@@ -68,7 +68,7 @@
 </section>
 <div id="countdown" hidden aria-live="polite"><b id="counter"></b><small id="countHint"></small></div>
 <section id="results" hidden aria-label="计时成绩">
- <article><div class="eyebrow"><i></i>紫金港　/　<span id="resultCourse">南门计时</span></div>
+ <article><div class="eyebrow"><i></i>紫金港　/　<span id="resultCourse">南门大巡游</span></div>
  <h1 id="resultLabel">赛段完成</h1><strong id="score"></strong>
  <div class="statistics"><div>个人最佳<b id="recordTime"></b></div><div>最高时速<b id="peakSpeed"></b></div><div>碰撞次数<b id="impactTotal"></b></div></div>
  <p id="compared"></p><div class="choices"><button id="again">再跑一次　↻</button><button id="resultHome">主菜单</button></div></article>
@@ -156,7 +156,7 @@
 <p>青色圆环是你的位置。选择编号或地名立即出发，按 R 可回到所选地点。</p></dialog>
 <dialog id="panel">
 <small>ZIJINGANG　/　ZIJINGANG</small><h1 id="heading">已暂停</h1><div id="split"></div>
-<p id="raceHelp">倒计时结束即开始计时。穿过西拱门，在旗台右转，从东幅桥冲线。偏离路线时，跟随橙色指针返回。</p>
+<p id="raceHelp">倒计时结束即开始计时。顺着黄色箭头依次通过检查点。偏离路线时，跟随橙色指针返回。</p>
 <button id="pauseEnv"><svg viewBox="0 0 24 24"><use href="#envSunIcon"/></svg>环境设置<kbd>E</kbd></button>
 <div id="beamRow"><label for="beams">前照灯</label><select id="beams"><option value="auto">自动</option><option value="low">近光</option><option value="high">远光</option><option value="off">关闭</option></select></div>
 <div id="qualityRow"><label for="qualitySelect">画质分级</label><select id="qualitySelect"><option value="auto">自动</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">精致</option></select></div>

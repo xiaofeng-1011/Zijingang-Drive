@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const state=()=>p.evaluate(()=>inspectDrive());
   const shot=async name=>{if(process.env.CAPTURE){await p.waitForTimeout(180);await p.screenshot({path:name+'.png'})}};
   await p.context().setOffline(true);
-  const url=pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test';
+  const url=pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test';
   const ready=async()=>{
    await p.waitForFunction(()=>window.inspectDrive||document.querySelector('#status').textContent.includes('失败'));
    if(!await p.evaluate(()=>!!window.inspectDrive))throw Error(await p.innerText('#status'))
@@ -45,7 +45,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await p.click('#garageOpen');await model(2);assert.equal(await p.inputValue('#customPaint'),'#35abc9');await p.click('#useCar');
   await active('wangshu','#35abc9');await p.click('#race');await p.locator('#courseList button').nth(4).click();await p.click('#launch');
   await p.keyboard.down('w');await p.waitForFunction(()=>inspectDrive().v>4);await p.keyboard.up('w');await shot('driveST');
-  await active('wangshu','#35abc9');assert.equal((await state()).course,'west');
+  await active('wangshu','#35abc9');assert.equal((await state()).course,'v23-endurance');
   await p.click('#pause');await p.click('#restart');await active('wangshu','#35abc9');
   await p.click('#pause');await p.click('#leave');await p.click('#garageOpen');await model(0);await color(4);await p.click('#useCar');
   await active('qixia','#24c6e4');await p.click('#garageOpen');await model(2);await p.click('#garageBack');await active('qixia','#24c6e4');

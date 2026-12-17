@@ -6,7 +6,7 @@ async function run(){
  try{
   const p=await browser.newPage({viewport:{width:960,height:600}}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const base=fs.readFileSync(path.resolve(__dirname,'../Zijingang-Drive-22.html'),'utf8');
+  const base=fs.readFileSync(path.resolve(__dirname,'../Zijingang-Drive-23.html'),'utf8');
   fs.writeFileSync(tmp,base.replace('if(location.hash===\'#test\')window.inspectDrive',
    'window.testZone={campus,world:freeWorld,guard:freeGuard,Vehicle,H,sim,rig,pose,physicsStep,renderer,cam,scene,roads:data.atlas.roads};window.inspectDrive'));
   await p.context().setOffline(true);await p.goto(pathToFileURL(tmp).href+'#test');
@@ -30,8 +30,10 @@ async function run(){
     }
    }
    const fixtures=[
-    ['rail',196.51875,-316.50076,0],
-    ['rail',265.62201,-330.20501,Math.PI],
+    // Probe the new end post 5 m ahead. The original post stood in the carriageway.
+    ['rail',195.86451,-320.37608,0],
+    // Aim into the span, clear of the relocated lamp by the bridge entrance.
+    ['rail',275.62,-332.15,Math.PI],
     ['building',527.71097,153.64767,Math.PI/2],
     ['tree',414.555,-343.095,0],
     ['lamp',274.668,516.464,0],
@@ -40,10 +42,15 @@ async function run(){
     ['building',-918.13033,-565.59925,0],
     ['lamp',-1326.895,90.296,0],
     ['tree',-908.902,447.334,0],
-    ['hedge',-486.89286,-158.61501,Math.PI],
+    ['hedge',-499.825,-158.61501,Math.PI],
     ['building',-852.03289,-425.13336,Math.PI]
    ];
    const check=(v,msg)=>{if(!v)throw Error(msg)};
+   // Both directions through the former end post must now be clear.
+   campus.update(196.519,-321.501,world,guard);
+   for(const yaw of [1.766,1.766+Math.PI]){
+    check(!world.overlap({x:196.519,z:-321.501,yaw}),'old post still blocks Yishan Road')
+   }
    let collisions=0,blocked=0;
    for(const [kind,x,z,yaw] of fixtures){
     campus.update(x,z,world,guard);

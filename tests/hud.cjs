@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
  const p=await browser.newPage({viewport:{width:1366,height:768}}),errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,300))});
  await p.context().setOffline(true);
- await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
  await p.waitForFunction(()=>!!window.inspectDrive);
  await p.click('#race');await p.click('#launch');
  const state=()=>p.evaluate(()=>inspectDrive().hud);
@@ -13,9 +13,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
  const shot=async name=>{if(process.env.CAPTURE)await p.screenshot({path:name+'.png'})};
  await wait(()=>!!window.inspectDrive);const key=p.keyboard;
  assert.equal((await state()).time,0);await shot('grid');await p.waitForFunction(()=>inspectDrive().sceneState==='drive');
- await p.click('#mapToggle');assert.equal(await p.innerText('#zoomSign'),'−');
- await key.press('m');assert.equal(await p.innerText('#zoomSign'),'+');
- await key.down('w');await wait(()=>inspectDrive().hud.progress>=4);
+ await p.click('#mapToggle');assert.equal(await p.innerText('#zoomSign'),'+');
+ await key.press('m');assert.equal(await p.innerText('#zoomSign'),'−');
+ await key.down('w');await wait(()=>inspectDrive().hud.distance>=30);
  const moving=await state();assert(moving.rpm>3000&&Number(moving.gear)>=2&&moving.time>0);
  await key.up('w');await key.press('Escape');
  const paused=await state();assert((await p.innerText('#split')).includes(paused.progress+'%'));await p.waitForTimeout(250);assert.deepEqual(await state(),paused);await shot('paused');

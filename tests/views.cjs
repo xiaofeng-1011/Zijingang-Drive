@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
  const p=await browser.newPage({viewport:{width:1100,height:680}}),errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,260))});
  await p.context().setOffline(true);
- await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
  await p.waitForFunction(()=>!!window.inspectDrive);
  await p.click('#free');
  await p.waitForFunction(()=>window.inspectDrive!==undefined,null,{timeout:12000});

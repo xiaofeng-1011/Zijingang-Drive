@@ -4,10 +4,10 @@ import {SouthRun} from '../src/timing.mjs';
 import {BestTime} from '../src/records.mjs';
 const courses=JSON.parse(readFileSync(new URL('../assets/courses.json',import.meta.url)));
 const scores=new Map(),storage=()=>({getItem:key=>scores.get(key),setItem:(key,v)=>scores.set(key,v)});
-assert.equal(courses.length,4);
+assert.equal(courses.length,5);
 for(const course of courses){
  const run=new SouthRun(course);
- assert(run.total>250&&run.checks.length>25);
+ assert(run.total>6000&&run.checks.length>590);
  assert(run.segments.every(s=>s.len>.01));
  const frame=(d,v=12,w=0)=>{
   const q=run.at(d),beyond=Math.max(0,d-run.total);
@@ -28,5 +28,5 @@ for(const course of courses){
  run.reset();assert.equal(run.time,0);assert.equal(run.next,0);
  console.log(course.id,Math.round(run.total),run.checks.length)
 }
-assert.equal(scores.size,4);assert.equal(new BestTime(storage).value,null);
+assert.equal(scores.size,5);assert.equal(new BestTime(storage).value,null);
 console.log('PASS: forward finishes, loops, skipped gates, wrong way, lateral misses, reset, isolated records')

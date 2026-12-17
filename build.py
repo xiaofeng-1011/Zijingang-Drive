@@ -5,7 +5,7 @@ import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parent
-HTML = ROOT / "Zijingang-Drive-22.html"
+HTML = ROOT / "Zijingang-Drive-23.html"
 JS = (
     "vehicle.mjs", "camera.mjs", "collision.mjs", "visibility.mjs", "surface.js",
     "timing.mjs", "hud.js", "records.mjs", "audio.js", "neighborhood.js",
@@ -20,7 +20,7 @@ def text(name):
 
 
 ASSETS = {
-    "Zijingang-South-Gate.glb": "c706452eb2b0467fc80e5414c91d0cf679a0e07ddd0a89e9d573c61e66635529",
+    "Zijingang-South-Gate.glb": "46737bffb0c4d0b06d415406b433106efa40a323921209e93316af806a308c78",
     "Qixia-GT.glb": "d262c197a8a408c0506e4181a9d5c387ed449c9f4b304fb6501f6ca358ffcfbe",
     "Yunchi-RS.glb": "9eae416595ddfb4f774d9a891ca501c0bc9b88c953f549f4eb73326b597de576",
     "Wangshu-ST.glb": "78ba713b2ea685a82a631e38eb5eca7ed2ef3ef45451df1649d40ec8b2183d75",

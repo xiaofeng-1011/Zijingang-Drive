@@ -36,7 +36,9 @@ function localGeometry(T,chunks,spec,buffer,x,z){
    }
    if(!materials||bottom>1.36||top-bottom<.015)continue;
    const material=spec.names[materials[k/9]];
-   const rail=material==='chalk'&&top<1.21;
+   // Atlas top rail, upright and metal crossbar share one contact type.
+   const rail=(material==='chalk'&&top<1.21)||
+     (material==='frame'&&Math.abs(bottom-.62)<.001&&Math.abs(top-.68)<.001);
    // Intersect vertical faces, including the uninterrupted handrail above the posts.
    // An elevated passage is left open when its underside clears the car.
    const h=Math.max(bottom+.005,Math.min(top-.005,rail?1.13:.64));

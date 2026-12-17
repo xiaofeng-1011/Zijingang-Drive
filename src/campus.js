@@ -166,6 +166,7 @@ function drawAtlas(plan,wet){
  for(const rings of plan.buildings){c.beginPath();rings.forEach(trace);c.fill('evenodd')}
  c.lineJoin=c.lineCap='round';
  for(const [type,w,points] of plan.roads){
+  if(!points.length)continue;
   c.beginPath();trace(points);c.strokeStyle=type==='path'?'#557278':'#a6c0c6';c.lineWidth=type==='path'?2:Math.max(4,w);c.stroke()
  }
  return map

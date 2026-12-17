@@ -1,7 +1,7 @@
 // Exercise the shipped DOM, using a fresh browser profile for each verification.
 const {chromium}=require('playwright'),assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url')
-const local=path.resolve(__dirname,'../Zijingang-Drive-22.html')
+const local=path.resolve(__dirname,'../Zijingang-Drive-23.html')
 const url=process.env.DRIVE_WEB_URL||pathToFileURL(local).href
 const review=path.resolve(__dirname,'../review')
 ;(async()=>{

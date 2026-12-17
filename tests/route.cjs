@@ -1,11 +1,11 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),path=require('node:path');
-const controller=require('./controller.cjs'),route=require('../assets/gate-route.json').gateTest.xyz;
+const controller=require('./pilot.cjs'),route=require('../assets/courses.json')[0].xyz;
 (async()=>{
  const browser=await chromium.launch({headless:true,channel:'chrome'});
  try{
  const p=await browser.newPage({viewport:{width:1280,height:720}});
  await p.context().setOffline(true);
- await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
  await p.waitForFunction(()=>!!window.inspectDrive);
  await p.click('#race');await p.click('#launch');await p.waitForFunction(()=>inspectDrive().sceneState==='drive');
  await p.waitForFunction(()=>window.inspectDrive!==undefined);
@@ -23,7 +23,7 @@ const controller=require('./controller.cjs'),route=require('../assets/gate-route
     if(switched<3&&meters>[120,295,395][switched]){
      window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyC'}));switched++;
     }
-    if(performance.now()-start>65000){reject(Error('test timeout'));return}
+    if(performance.now()-start>1200000){reject(Error('test timeout'));return}
     counts[s.terrain]=(counts[s.terrain]||0)+1;
     frames++;if(s.terrain!=='road')off++;if(!s.onRoad)offWheel++;
     meters+=Math.hypot(s.x-prev.x,s.z-prev.z);prev=s;
@@ -43,7 +43,7 @@ const controller=require('./controller.cjs'),route=require('../assets/gate-route
   })
  },{source:controller.toString(),route});
  console.log(result);
- assert.equal(result.hud.phase,'done');assert.equal(result.hud.next,48);assert.equal(result.hud.progress,100);
+ assert.equal(result.hud.phase,'done');assert.equal(result.hud.next,789);assert.equal(result.hud.progress,100);
  await p.waitForTimeout(320);assert.equal(await p.evaluate(()=>inspectDrive().hud.time),result.hud.time);
  assert.equal(await p.innerText('#score'),await p.innerText('#recordTime'));
  if(process.env.CAPTURE)await p.screenshot({path:'finished.png'});

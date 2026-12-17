@@ -20,8 +20,11 @@ with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslev
         for path in sorted((ROOT / folder).glob("*")):
             if path.is_file():
                 package.write(path, path.relative_to(ROOT))
+    for pattern in ("complete*.png", "v23-*.json", "index.html"):
+        for path in (ROOT / "review").glob(pattern):
+            package.write(path, path.relative_to(ROOT))
     for name in (
-        HTML.name, "build.py", "build-web.py", "bundle.py", "README.md", REPORT.name,
+        HTML.name, "tracks.json", "report.py", "audit/changes.json", "build.py", "build-web.py", "bundle.py", "README.md", REPORT.name,
         "export-map.py", "export-campus.py", "extract.py", "verify.py", "courses.py", "cars.py",
     ):
         package.write(ROOT / name, name)

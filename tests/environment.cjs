@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
-const url=process.env.DRIVE_WEB_URL||pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href;
+const url=process.env.DRIVE_WEB_URL||pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href;
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true});
  try{
@@ -54,7 +54,9 @@ const url=process.env.DRIVE_WEB_URL||pathToFileURL(path.resolve(__dirname,'../Zi
   await wait(()=>inspectDrive().sceneState==='drive');
   await press('e');await p.waitForTimeout(400);
   assert(!await p.isVisible('#envPanel'));assert.equal((await env()).minute,1050);
-  assert.equal((await env()).fog,.00175);
+  // All five long courses load the full campus, including the South Gate start.
+  assert(await p.evaluate(()=>inspectDrive().campus));
+  assert.equal((await env()).fog,.0047);
   await press('Escape');assert(!await p.isVisible('#pauseEnv'));
   await p.close();
   console.log('PASS: preview/rollback, reload, midnight, map, teleport, reset, pause, free editor and race lock');

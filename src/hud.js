@@ -38,19 +38,22 @@ function mountHud(run,plan,contact,atlas){
   const c=ctx;
   const free=document.body.dataset.mode==='free';
   const cx=local||free?p.x:run.bounds.cx,cz=local||free?p.z:run.bounds.cz;
-  const k=free?1.95:local?3.7:Math.min(2.9,203/Math.max(run.bounds.r,Math.hypot(p.x-cx,p.z-cz)));
+  const k=free?1.95:local?2.65:Math.min(2.9,203/Math.max(run.bounds.r,Math.hypot(p.x-cx,p.z-cz)));
   const point=q=>[256+(q.x-cx)*k,256+(q.z-cz)*k];
   c.fillStyle='#122433';c.fillRect(0,0,512,512);
   if(free||run.course)c.drawImage(atlas,256+(west-cx)*k,256+(north-cz)*k,spanX*k,spanZ*k);else c.drawImage(base,256+(-660-cx)*k,256+(355-cz)*k,720*k,720*k);
   c.lineCap=c.lineJoin='round';
   if(document.body.dataset.mode!=='free'){
   const route=run.points.map(point);
-  poly(c,route);c.strokeStyle='#152123';c.lineWidth=20;c.stroke();
-  c.strokeStyle='#ffc04f';c.lineWidth=11;c.stroke();
-  const passed=run.segments.filter(s=>s.at<run.distance).map(s=>point(s.a));
-  poly(c,[...passed,point(run.at(run.distance))]);c.lineWidth=9;c.strokeStyle='#a9c3cc';c.stroke();
-  for(let d=run.total/11;d<run.total-12;d+=run.total/5){
-   const m=run.at(d);c.save();c.translate(...point(m));c.rotate(Math.atan2(m.dx,-m.dz));
+  const here=run.distance,limit=local?Math.min(run.total,here+155):run.total;
+  const trace=(a,b)=>[point(run.guideAt(a)),...run.guideSegments.filter(s=>s.at>a&&s.at<b).map(s=>point(s.a)),point(run.guideAt(b))];
+  const ahead=trace(here,limit);
+  poly(c,local?trace(Math.max(0,here-155),limit):route);c.strokeStyle='#152123';c.lineWidth=local?21:13;c.stroke();
+  c.strokeStyle='#a9c3cc';c.lineWidth=local?10:6;c.stroke();
+  poly(c,ahead);c.strokeStyle='#ffc04f';c.lineWidth=local?12:7;c.stroke();
+  const spacing=local?24:run.total/9;
+  for(let d=(Math.floor(here/spacing)+1)*spacing;d<limit-4;d+=spacing){
+   const m=run.guideAt(d);c.save();c.translate(...point(m));c.rotate(Math.atan2(m.dx,-m.dz));
    poly(c,[[-8,5],[0,-3],[8,5]]);c.strokeStyle='#142534';c.lineWidth=5;c.stroke();c.restore()
   }
   const [fx,fz]=route.at(-1);
@@ -95,7 +98,7 @@ function mountHud(run,plan,contact,atlas){
   const guide=run.guidance(p),pct=run.percent(),time=formatTime(run.time);
   label('speed',String(Math.round(Math.abs(sim.v)*3.6)));label('gear',run.gear);
   label('time',time.slice(0,-3));label('hundredths',time.slice(-3));
-  label('percent',pct+'%');label('distance',Math.round(run.total-run.distance)+' m');
+  label('percent',pct+'%');const left=run.total-run.distance;label('distance',left>=1000?(left/1000).toFixed(2)+' km':Math.round(left)+' m');
   get('fill').style.width=pct+'%';
   label('instruction',guide.label);label('details',guide.detail);
   const icon=get('navShape'),path=paths[ids.indexOf(guide.icon)];
@@ -118,9 +121,9 @@ function mountHud(run,plan,contact,atlas){
   if(!get('mapToggle').hidden&&(force||lastPaint<0||t-lastPaint>mapInterval)){mapFrame(p,guide);lastPaint=t}
  }
  function setMode(free){
-  local=false;lastPaint=-1;
-  get('mapToggle').ariaLabel=get('mapToggle').title=free?'全校地图与传送 (M)':'放大附近道路 (M)';
-  get('zoomSign').textContent=free?'M':'+'
+  local=!free;lastPaint=-1;
+  get('mapToggle').ariaLabel=get('mapToggle').title=free?'全校地图与传送 (M)':'查看全程 (M)';
+  get('zoomSign').textContent=free?'M':'−'
  }
  return {render,toggle,setMode,setQuality,select(course){run=course;lastPaint=-1}}
 }

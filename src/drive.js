@@ -74,10 +74,9 @@ async function boot(){
  const ground=(x,z)=>!campus.active()||inGate(x,z)?gateGround(x,z):campus.surface(x,z);
  const gateGround=makeGround(T,model),sim=new Vehicle([data.route.xyz[0][0]-1.5,.181,data.route.xyz[0][2]-8]);
  let car,shell,wheels,lamps,carId,carColor;
- const south={id:'south',name:'南门计时',kind:'折返',level:'经典',desc:'穿过西拱门，在旗台右转，绕过回转道后沿东幅桥冲线。',width:8.44};
- const entries=[south,...data.courses].map((info,i)=>({info,run:new SouthRun(i?info:data.route),record:new BestTime(()=>window.localStorage,info.id)}));
+ const entries=data.courses.map(info=>({info,run:new SouthRun(info),record:new BestTime(()=>window.localStorage,info.id)}));
  let selectedIndex=0,{run,record}=entries[0];
- const hud=mountHud(run,data.plan,data.contact,campus.atlas),markRoute=routeMarkers(T,scene);
+ const hud=mountHud(run,data.plan,data.contact,campus.atlas),markRoute=routeMarkers(T,scene,ground);
  const rig=new ChaseCamera(sim),raceWorld=new ContactWorld(data.contact);
  const freeWorld=new ContactWorld({...data.contact,shapes:data.contact.shapes.filter(row=>row[0]!=='building')});
  freeWorld.expanded=true;
@@ -300,14 +299,14 @@ async function boot(){
   const full=mode==='free'||extra,begin=run.at(0),end=run.at(run.total);
   sim.start=extra?info.xyz[0]:gateStart;
   heading=extra?Math.atan2(-begin.dx,-begin.dz):0;spot=extra?info.name+'起点':'西幅桥';
-  markRoute(extra?run:null);
+  markRoute(null);
   line.rotation.set(-Math.PI/2,Math.atan2(-end.dx,-end.dz),0,'YXZ');
-  line.position.set(end.x,extra ? .159 : .201,end.z);
+
   line.scale.x=info.width/8.44;
   $('raceHelp').textContent='倒计时结束即开始计时。'+info.desc+' 偏离路线时，跟随橙色指针返回。';
   $('resultCourse').textContent=info.name;
   world=full?freeWorld:raceWorld;guard=full?freeGuard:raceGuard;
-  campus.enable(full);hud.setMode(mode==='free');
+  campus.enable(full);line.position.set(end.x,ground(end.x,end.z).height+.045,end.z);hud.setMode(mode==='free');
 
   $('location').textContent=mode==='race'?info.name:'自由驾驶';
   reset(mode==='free'?(mobile?'点小地图选择出发点':'按 M 打开全校地图'):'','start');
@@ -509,6 +508,7 @@ async function boot(){
   const floors=contacts.map(p=>p.height);onRoad=contacts.every(p=>p.type==='road');
   const y=floors.reduce((a,b)=>a+b,0)/4;
   terrain=ground(x,z).type;
+  if(mode==='race')markRoute(run);
   car.position.set(x,y+.002,z);car.rotation.y=yaw;
   shell.rotation.x=sim.pitch+Math.atan((floors[0]+floors[1]-floors[2]-floors[3])/5.3);
   shell.rotation.z=sim.roll;

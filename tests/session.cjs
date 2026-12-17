@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const wait=fn=>p.waitForFunction(fn,null,{timeout:12000});
   await p.context().setOffline(true);
   const start=Date.now();
-  await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-22.html')).href+'#test');
+  await p.goto(pathToFileURL(path.resolve(__dirname,'../Zijingang-Drive-23.html')).href+'#test');
   await wait(()=>!!window.inspectDrive);
   console.log('ready in ms',Date.now()-start);
   assert.equal((await state()).sceneState,'menu');

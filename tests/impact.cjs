@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  try{
   const p=await browser.newPage({viewport:{width:1100,height:680}});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.context().setOffline(true);
-  const base=path.resolve(__dirname,'../Zijingang-Drive-22.html');
+  const base=path.resolve(__dirname,'../Zijingang-Drive-23.html');
   const state=()=>p.evaluate(()=>inspectDrive());
   const wait=fn=>p.waitForFunction(fn,null,{timeout:8000});
   const shot=async name=>{if(process.env.CAPTURE)await p.screenshot({path:name+'.png'})};

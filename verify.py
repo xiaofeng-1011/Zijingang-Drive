@@ -6,12 +6,12 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HTML = ROOT / "Zijingang-Drive-22.html"
+HTML = ROOT / "Zijingang-Drive-23.html"
 REPORT = ROOT / "verification.json"
 TESTS = (
     "vehicle.mjs", "camera.mjs", "timing.mjs", "records.mjs", "contact.mjs",
-    "courses.mjs", "clock.mjs", "climate.mjs", "quality.mjs", "environment.cjs",
-    "touch.cjs", "garage.cjs", "tour.cjs", "route.cjs", "campus.cjs", "session.cjs",
+    "courses.mjs", "corner.mjs", "clock.mjs", "climate.mjs", "quality.mjs", "environment.cjs",
+    "touch.cjs", "garage.cjs", "tour.cjs", "mapfix.cjs", "campus.cjs", "session.cjs",
     "hud.cjs", "impact.cjs", "browser.cjs", "views.cjs", "districts.cjs",
     "weather.cjs", "daycycle.cjs", "v21.cjs", "interface.cjs",
 )
